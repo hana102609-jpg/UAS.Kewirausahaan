@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gabin Ice Cream – Pesan Es Krim Gabin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#15361F; --muted:#546B5B; --brand:#1E8A45; --brand-dk:#14582D; --brand-ink:#FFFFFF;
+  --accent:#1E8A45; --line:#CDE7C0; --soft:#EEF8E8; --soft2:#DDF1CF; --lime:#9AD25E; --pink:#F08FA6; --danger:#B3361F;
+  --biscuit:#E7C58A; --biscuit-dk:#C9994F;
+  box-sizing:border-box; color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:30}
+h1,h2,h3{font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:31;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px;border-bottom:1px solid var(--line)}
+.logo{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.5rem;color:var(--brand);text-decoration:none}
+nav a{color:var(--ink);text-decoration:none;margin-right:18px;font-weight:500}
+nav a:hover{color:var(--brand)}
+.cartbtn{background:var(--brand);color:var(--brand-ink);border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 var(--brand-dk);transition:transform .1s,box-shadow .1s}
+.cartbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brand-dk)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;margin:22px 0 40px;padding:36px;border-radius:32px;background:radial-gradient(circle at 85% 20%,var(--soft2),transparent 55%),linear-gradient(135deg,var(--soft),#fff)}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:800;color:var(--brand-dk)}
+.hero p{font-size:1.1rem;max-width:44ch;color:var(--muted);margin:14px 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:500;display:flex;align-items:center;gap:8px;transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--lime)}
+.chip[aria-pressed="true"]{border-color:var(--brand);background:var(--brand);color:#fff;font-weight:700}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);border:0;border-radius:14px;padding:12px 22px;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--brand-dk);margin-right:6px;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brand-dk)}
+.btn.alt{background:#fff;color:var(--brand-dk);border:2px solid var(--brand);box-shadow:none}
+.stage{position:relative;display:flex;justify-content:center;padding:30px 20px}
+.stage::before{content:"";position:absolute;inset:6% 8%;border-radius:50%;background:var(--soft2);z-index:0}
+.stage .gabin{position:relative;z-index:1}
+.spark{position:absolute;z-index:2;font-size:1.6rem}
+.spark.a{top:6%;left:10%}.spark.b{bottom:8%;right:8%}.spark.c{top:14%;right:12%}
+
+.gabin{--fill:#F3E8C8;width:100%;max-width:340px;position:relative;transition:transform .3s;filter:drop-shadow(0 10px 10px rgba(20,88,45,.18))}
+.gabin .b{height:var(--bh,34px);border-radius:10px;background:var(--biscuit);border:2px solid var(--biscuit-dk);
+  background-image:radial-gradient(var(--biscuit-dk) 1.4px,transparent 1.6px);background-size:12px 12px}
+.gabin .f{height:var(--fh,56px);margin:-3px 8px;background:var(--fill);border-radius:6px;transition:background .3s;box-shadow:inset 0 -6px 0 rgba(0,0,0,.07)}
+.gabin.cookies .f{background-image:radial-gradient(#6B4226 2.2px,transparent 2.6px);background-size:16px 14px}
+.gabin.sm{--bh:14px;--fh:22px;max-width:120px;margin:0 auto}
+.hero .gabin{--bh:44px;--fh:74px;transform:rotate(-5deg)}
+.hero .gabin:hover{transform:rotate(0) scale(1.04)}
+
+section{padding:34px 0}
+section h2{font-size:2.2rem;color:var(--brand-dk);margin-bottom:6px}
+.lead{color:var(--muted);margin:0 0 20px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:0 18px 18px;display:flex;flex-direction:column;gap:8px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--lime);box-shadow:0 10px 22px rgba(30,138,69,.14)}
+.card .pic{background:var(--soft);margin:0 -18px 4px;padding:22px 18px}
+.card h3{font-size:1.3rem;color:var(--brand-dk)}
+.card .desc{color:var(--muted);font-size:.93rem;flex:1;margin:0}
+.price{font-weight:800;font-size:1.1rem;color:var(--brand)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-weight:800;cursor:pointer;font-size:1.1rem}
+.qty button:hover{background:var(--brand-dk)}
+.qty output{min-width:20px;text-align:center;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:var(--soft);border-radius:20px;padding:18px;display:flex;gap:12px;align-items:flex-start}
+.step .ic{font-size:1.8rem;line-height:1}
+.step b{display:block;color:var(--brand-dk)}
+.step span{color:var(--muted);font-size:.93rem}
+.promo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.promo .card{background:linear-gradient(135deg,var(--brand),var(--brand-dk));color:#fff;border-color:var(--brand);padding:20px 18px}
+.promo .card h3{color:#fff}
+.promo .card:hover{border-color:var(--lime)}
+.promo .card .desc{color:#fff;opacity:.92}
+.code{display:inline-block;border:2px dashed currentColor;border-radius:8px;padding:2px 10px;font-weight:800;letter-spacing:.04em;width:fit-content}
+
+.kreasi{background:var(--soft);border:2px solid var(--line);border-radius:28px;padding:26px}
+.ing{display:grid;grid-template-columns:1fr 130px;gap:10px 14px;align-items:center;margin:16px 0}
+.ing label{display:flex;gap:10px;align-items:center}
+input[type=checkbox]{accent-color:var(--brand);width:18px;height:18px}
+.total{font-weight:700;font-size:1.15rem;color:var(--brand-dk)}
+.small{font-size:.88rem;color:var(--muted)}
+
+/* forms: green */
+.ing input[type=number],.field input,.field select,.field textarea,.promoin input{
+  padding:10px 12px;border-radius:12px;border:2px solid var(--lime);background:var(--soft);color:var(--ink);width:100%}
+.ing input[type=number]:focus,.field input:focus,.field select:focus,.field textarea:focus,.promoin input:focus{
+  outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(30,138,69,.18)}
+.field label{font-weight:700;color:var(--brand-dk)}
+.formbox{background:var(--soft);border:2px solid var(--line);border-radius:20px;padding:6px 16px 16px;margin:14px 0}
+
+.scrim{position:fixed;inset:0;background:rgba(255,255,255,.75);backdrop-filter:blur(4px);display:none;z-index:40}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:#fff;border-left:3px solid var(--brand);box-shadow:-10px 0 30px rgba(20,88,45,.15);z-index:41;padding:calc(18px + env(safe-area-inset-top,0px)) 20px calc(18px + env(safe-area-inset-bottom,0px));
+  overflow-y:auto;transform:translateX(100%);transition:transform .25s}
+.drawer.on{transform:none}
+.drawer h2{color:var(--brand-dk)}
+.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:4px;margin:12px 0}
+.promoin{display:flex;gap:8px}
+.promoin input{text-transform:uppercase}
+.msg{font-size:.9rem;margin:6px 0;min-height:1.3em}
+.msg.err{color:var(--danger)} .msg.ok{color:var(--brand)}
+footer{padding:30px 0 40px;color:var(--muted);font-size:.9rem;border-top:2px solid var(--line);margin-top:20px}
+@media (max-width:720px){.hero{grid-template-columns:1fr;padding:22px}.stage{order:-1;padding:10px}nav{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#top">🍦 GABIN ICE CREAM</a>
+    <nav aria-label="Menu utama"><a href="#menu">Menu</a><a href="#promo">Promo</a><a href="#kreasi">Bikin Gabin Versimu</a></nav>
+    <button class="cartbtn" id="openCart" aria-haspopup="dialog">Keranjang (<span id="cnt">0</span>)</button>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Manisnya Gabin, Serunya Berkreasi</h1>
+        <p>Es krim di antara dua biskuit: renyah di luar, lembut di dalam. Pilih rasa, masukkan ke keranjang, lalu kirim pesanan ke WhatsApp admin.</p>
+        <div class="chips" id="heroChips" role="group" aria-label="Lihat rasa"></div>
+        <a class="btn" href="#menu">Lihat menu</a>
+        <a class="btn alt" href="#kreasi">Request sendiri</a>
+      </div>
+      <div class="stage" aria-hidden="true"><span class="spark a">✨</span><span class="spark b">🍓</span><span class="spark c">🍫</span><div class="gabin" id="heroG"><div class="b"></div><div class="f"></div><div class="b"></div></div></div>
+    </div>
+
+    <section id="menu">
+      <h2>Menu</h2>
+      <p class="lead">Harga mulai Rp8.000. Pesanan memakai sistem pre-order: pesan paling lambat pukul 22.00 untuk serah terima besok.</p>
+      <div class="chips" id="filters" role="group" aria-label="Filter harga"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="cara">
+      <div class="steps">
+        <div class="step"><span class="ic">🍦</span><div><b>Pilih rasa</b><span>Tambahkan gabin favoritmu ke keranjang.</span></div></div>
+        <div class="step"><span class="ic">📝</span><div><b>Isi data pesanan</b><span>Nama, cara penerimaan, dan catatan.</span></div></div>
+        <div class="step"><span class="ic">💬</span><div><b>Kirim ke WhatsApp</b><span>Admin mengonfirmasi pesananmu.</span></div></div>
+      </div>
+    </section>
+
+    <section id="promo">
+      <h2>Promo</h2>
+      <div class="promo">
+        <div class="card"><span class="code">GABIN10</span><h3>Diskon 10%</h3><p class="desc">Berlaku untuk belanja minimal Rp25.000. Masukkan kode di keranjang.</p></div>
+        <div class="card"><h3>Paket Bertiga Rp22.000</h3><p class="desc">Tiga gabin dengan varian pilihanmu, lebih hemat dibanding beli satuan. Tulis varian pilihan di catatan pesanan.</p></div>
+      </div>
+    </section>
+
+    <section id="kreasi">
+      <div class="kreasi">
+        <h2>Bikin Gabin Versimu</h2>
+        <p class="lead">Mau membuat gabin sendiri? Centang bahan yang kamu perlukan dan isi perkiraan harga di tempatmu. Total belanja dihitung otomatis.</p>
+        <div class="ing" id="ing"></div>
+        <div class="row"><span class="total">Perkiraan belanja: <span id="est">Rp0</span></span></div>
+        <p class="small">Harga yang kamu isi hanya perkiraan pribadi. Bagikan hasil kreasimu di Instagram dan tag Gabin Ice Cream.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Gabin Ice Cream</strong> – usaha rintisan mahasiswa PTI, FKIP, Universitas Sulawesi Barat. Konfirmasi pesanan lewat WhatsApp 082318399164. Halaman ini adalah prototipe pemesanan; pembayaran dilakukan sesuai kesepakatan dengan admin (tunai atau transfer).
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Keranjang">
+  <div class="row"><h2 style="font-size:1.6rem">🛒 Keranjang</h2><button class="btn alt" id="closeCart" style="padding:6px 14px">Tutup</button></div>
+  <div id="lines"></div>
+  <div class="formbox">
+    <div class="field"><label for="code">Kode promo</label>
+      <div class="promoin"><input id="code" placeholder="GABIN10" autocomplete="off"><button class="btn" id="applyCode" type="button" style="padding:8px 16px;width:auto;white-space:nowrap">Pakai</button></div>
+      <div class="msg" id="promoMsg" role="status"></div></div>
+    <div class="field"><label for="nama">Nama pemesan</label><input id="nama" autocomplete="name"></div>
+    <div class="field"><label for="terima">Cara penerimaan</label>
+      <select id="terima"><option value="Ambil di titik kampus">Ambil di titik kampus</option><option value="Diantar oleh Kurir">Diantar oleh Kurir</option></select></div>
+    <div class="field" id="alamatBox" hidden><label for="alamat">Alamat pengantaran</label><input id="alamat"></div>
+    <div class="field"><label for="cat">Catatan (opsional)</label><textarea id="cat" rows="2" placeholder="Contoh: Paket Bertiga – Cokelat, Matcha, Original"></textarea></div>
+  </div>
+  <div id="sum"></div>
+  <div class="msg err" id="err" role="alert"></div>
+  <button class="btn" id="send" style="width:100%">Kirim pesanan lewat WhatsApp</button>
+  <p class="small">Data nama dan alamat hanya dipakai untuk memproses pesanan ini dan dikirim langsung ke WhatsApp admin.</p>
+</aside>
+
+<script>
+const rp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
+const FLAVORS = [
+  {id:'original', name:'Original', price:8000, color:'#F3E8C8', desc:'Rasa krim susu, varian dasar yang cocok untuk pertama kali mencoba.'},
+  {id:'cokelat', name:'Cokelat', price:9000, color:'#6B4226', desc:'Cokelat yang manis dan pekat.'},
+  {id:'stroberi', name:'Stroberi', price:9000, color:'#F08FA6', desc:'Segar, manis, dan sedikit asam.'},
+  {id:'matcha', name:'Matcha', price:10000, color:'#8FB04A', desc:'Teh hijau yang khas dengan sedikit pahit.'},
+  {id:'cookies', name:'Cookies', price:10000, color:'#E4D7BC', desc:'Es krim dengan taburan remah biskuit.', cookies:true},
+  {id:'paket', name:'Paket Bertiga', price:22000, color:'#F08FA6', desc:'Tiga gabin dengan varian pilihanmu. Tulis pilihannya di catatan.', tri:true},
+];
+const INGS = ['Biskuit gabin','Susu','Krim','Gula','Bubuk cokelat / perisa rasa','Topping dan remah biskuit','Kemasan'];
+const KURIR = 'Diantar oleh Kurir';
+const cart = {}; let promoOn = false, filter = 'all';
+const $ = s => document.querySelector(s);
+const g = (f, cls='') => `<div class="gabin ${cls} ${f.cookies?'cookies':''}" style="--fill:${f.color}" aria-hidden="true"><div class="b"></div><div class="f"></div><div class="b"></div></div>`;
+
+const heroChips = $('#heroChips');
+FLAVORS.filter(f=>!f.tri).forEach((f,i)=>{
+  const b=document.createElement('button'); b.className='chip'; b.type='button'; b.setAttribute('aria-pressed', i===0);
+  b.innerHTML=`<span class="dot" style="background:${f.color}"></span>${f.name}`;
+  b.onclick=()=>{ [...heroChips.children].forEach(c=>c.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true');
+    const h=$('#heroG'); h.style.setProperty('--fill',f.color); h.classList.toggle('cookies',!!f.cookies); };
+  heroChips.appendChild(b);
+});
+[['all','Semua'],['8000','Rp8.000'],['9000','Rp9.000'],['10000','Rp10.000']].forEach(([v,l],i)=>{
+  const b=document.createElement('button'); b.className='chip'; b.type='button'; b.textContent=l; b.setAttribute('aria-pressed', i===0);
+  b.onclick=()=>{ filter=v; [...$('#filters').children].forEach(c=>c.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); renderGrid(); };
+  $('#filters').appendChild(b);
+});
+function renderGrid(){
+  const list = FLAVORS.filter(f => filter==='all' || (!f.tri && String(f.price)===filter));
+  $('#grid').innerHTML = list.map(f=>`<article class="card"><div class="pic">${g(f,'sm')}</div><h3>${f.name}</h3><p class="desc">${f.desc}</p>
+    <div class="row"><span class="price">${rp(f.price)}</span>
+    <div class="qty"><button aria-label="Kurangi ${f.name}" data-d="-1" data-id="${f.id}">−</button><output id="q-${f.id}">${cart[f.id]||0}</output><button aria-label="Tambah ${f.name}" data-d="1" data-id="${f.id}">+</button></div></div></article>`).join('')
+    || '<p class="lead">Belum ada menu pada harga ini. Pilih harga lain.</p>';
+}
+$('#grid').addEventListener('click', e=>{ const b=e.target.closest('button[data-id]'); if(b) change(b.dataset.id, +b.dataset.d); });
+function change(id,d){ cart[id]=Math.max(0,(cart[id]||0)+d); if(!cart[id]) delete cart[id]; const o=$('#q-'+id); if(o) o.textContent=cart[id]||0; update(); }
+
+function totals(){
+  let sub=0, n=0; Object.entries(cart).forEach(([id,q])=>{ sub+=FLAVORS.find(f=>f.id===id).price*q; n+=q; });
+  const disc = promoOn && sub>=25000 ? Math.round(sub*0.1) : 0;
+  return {sub,n,disc,total:sub-disc};
+}
+function update(){
+  const t=totals(); $('#cnt').textContent=t.n;
+  $('#lines').innerHTML = Object.entries(cart).map(([id,q])=>{ const f=FLAVORS.find(x=>x.id===id);
+    return `<div class="line"><span>${f.name} × ${q}</span><span>${rp(f.price*q)}</span></div>`; }).join('')
+    || '<p class="lead">Keranjang masih kosong. Pilih rasa di menu.</p>';
+  if(promoOn && t.sub<25000){ promoOn=false; setPromo('Belanja kurang dari Rp25.000, kode GABIN10 belum berlaku.','err'); }
+  $('#sum').innerHTML = `<div class="line"><span>Subtotal</span><span>${rp(t.sub)}</span></div>`+
+    (t.disc?`<div class="line"><span>Diskon GABIN10</span><span>−${rp(t.disc)}</span></div>`:'')+
+    `<div class="line total"><span>Total bayar</span><span>${rp(t.total)}</span></div>`;
+}
+function setPromo(m,c){ const p=$('#promoMsg'); p.textContent=m; p.className='msg '+c; }
+$('#applyCode').onclick=()=>{
+  const v=$('#code').value.trim().toUpperCase(), t=totals();
+  if(v!=='GABIN10'){ promoOn=false; setPromo('Kode tidak dikenali. Coba GABIN10.','err'); }
+  else if(t.sub<25000){ promoOn=false; setPromo('Tambah belanja hingga Rp25.000 untuk memakai GABIN10.','err'); }
+  else { promoOn=true; setPromo('Kode GABIN10 dipakai: diskon 10%.','ok'); }
+  update();
+};
+$('#terima').onchange=e=>{ $('#alamatBox').hidden = e.target.value!==KURIR; };
+const open=()=>{ $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); $('#closeCart').focus(); };
+const close=()=>{ $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); $('#openCart').focus(); };
+$('#openCart').onclick=open; $('#closeCart').onclick=close; $('#scrim').onclick=close;
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+$('#send').onclick=()=>{
+  const t=totals(), nama=$('#nama').value.trim(), terima=$('#terima').value, alamat=$('#alamat').value.trim();
+  const err=$('#err');
+  if(!t.n){ err.textContent='Keranjang masih kosong. Tambahkan minimal satu produk.'; return; }
+  if(!nama){ err.textContent='Isi nama pemesan terlebih dahulu.'; $('#nama').focus(); return; }
+  if(terima===KURIR && !alamat){ err.textContent='Isi alamat untuk pengantaran.'; $('#alamat').focus(); return; }
+  err.textContent='';
+  const items=Object.entries(cart).map(([id,q])=>{const f=FLAVORS.find(x=>x.id===id); return `- ${f.name} x${q} = ${rp(f.price*q)}`;}).join('\n');
+  const text=`Halo Gabin Ice Cream, saya ingin memesan:\n${items}\nSubtotal: ${rp(t.sub)}${t.disc?`\nDiskon GABIN10: -${rp(t.disc)}`:''}\nTotal bayar: ${rp(t.total)}\n\nNama: ${nama}\nPenerimaan: ${terima}${terima===KURIR?`\nAlamat: ${alamat}`:''}${$('#cat').value.trim()?`\nCatatan: ${$('#cat').value.trim()}`:''}`;
+  window.open('https://wa.me/6282318399164?text='+encodeURIComponent(text),'_blank','noopener');
+};
+$('#ing').innerHTML = INGS.map((n,i)=>`<label><input type="checkbox" data-i="${i}" checked> ${n}</label><input type="number" min="0" step="500" placeholder="Rp" aria-label="Perkiraan harga ${n}" data-p="${i}">`).join('');
+$('#ing').addEventListener('input',()=>{
+  let s=0; INGS.forEach((_,i)=>{ if(document.querySelector(`[data-i="${i}"]`).checked) s+=+document.querySelector(`[data-p="${i}"]`).value||0; });
+  $('#est').textContent=rp(s);
+});
+renderGrid(); update();
+</script>
+</body>
+</html>
